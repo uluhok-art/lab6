@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 6 - Segment Anything Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1360px;
+      margin: 16px auto;
+      padding: 0 18px;
+      background: #f7f8fa;
+      color: #222;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    .info {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    img { width: 100%; height: auto; display: block; }
+    pre {
+      background: #1e2430;
+      color: #eaeef5;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Лабораторна робота №6: Демонстрація Segment Anything (SAM)</h1>
+  <div class="info">
+    Модель: <b>vit_b</b> (sam_vit_b_01ec64.pth) |
+    Зображення: <b>notebooks/images/truck.jpg</b> (1800x1200) |
+    Пристрій: <b>CUDA</b> |
+    Завантаження: 0.569 с |
+    Режим A: 36 масок (15.702 с) |
+    Режим B: encoder 0.234 с, decoder 312.09 мс
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <h2>Режим A: Автоматична сегментація (SamAutomaticMaskGenerator)</h2>
+      <img src="demo_auto_result.png" alt="Auto segmentation">
+    </div>
+
+    <div class="box">
+      <h2>Режим B: Сегментація за точковим промптом (SamPredictor)</h2>
+      <img src="demo_prompt_result.png" alt="Prompt segmentation">
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Вивід консолі (outputs/demo_output.txt)</h2>
+    <pre>Lab 6: Segment Anything (SAM) Demo
+PyTorch: 2.11.0+cu128
+Device: CUDA
+Image: notebooks/images/truck.jpg (1800x1200)
+Model load time: 0.569 s
+
+--- Mode A: SamAutomaticMaskGenerator ---
+Params: points_per_side=16, pred_iou_thresh=0.88, stability_score_thresh=0.92
+Masks count: 36
+Inference time: 15.702 s
+Top-5 largest masks:
+  1. area=732952 px, predicted_iou=1.0262, stability_score=0.9682
+  2. area=631365 px, predicted_iou=0.9225, stability_score=0.9571
+  3. area=630021 px, predicted_iou=0.9790, stability_score=0.9538
+  4. area=531380 px, predicted_iou=0.9790, stability_score=0.9215
+  5. area=113674 px, predicted_iou=0.9645, stability_score=0.9601
+
+--- Mode B: SamPredictor ---
+Prompt point: (900, 600), label=1
+Image encoder time: 0.234 s
+Mask decoder time: 312.09 ms
+Total Mode B time: 0.547 s
+  Mask idx=0: predicted_iou=0.9006, area=628531 px
+  Mask idx=2: predicted_iou=0.8764, area=63270 px
+  Mask idx=1: predicted_iou=0.8546, area=340728 px
+</pre>
+  </div>
+</body>
+</html>

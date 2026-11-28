@@ -1,0 +1,25 @@
+Lab 6: Segment Anything (SAM) Demo
+PyTorch: 2.11.0+cu128
+Device: CUDA
+Image: notebooks/images/truck.jpg (1800x1200)
+Model load time: 0.569 s
+
+--- Mode A: SamAutomaticMaskGenerator ---
+Params: points_per_side=16, pred_iou_thresh=0.88, stability_score_thresh=0.92
+Masks count: 36
+Inference time: 15.702 s
+Top-5 largest masks:
+  1. area=732952 px, predicted_iou=1.0262, stability_score=0.9682
+  2. area=631365 px, predicted_iou=0.9225, stability_score=0.9571
+  3. area=630021 px, predicted_iou=0.9790, stability_score=0.9538
+  4. area=531380 px, predicted_iou=0.9790, stability_score=0.9215
+  5. area=113674 px, predicted_iou=0.9645, stability_score=0.9601
+
+--- Mode B: SamPredictor ---
+Prompt point: (900, 600), label=1
+Image encoder time: 0.234 s
+Mask decoder time: 312.09 ms
+Total Mode B time: 0.547 s
+  Mask idx=0: predicted_iou=0.9006, area=628531 px
+  Mask idx=2: predicted_iou=0.8764, area=63270 px
+  Mask idx=1: predicted_iou=0.8546, area=340728 px
